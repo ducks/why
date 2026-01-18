@@ -90,18 +90,40 @@ Key contributors:
 - GitHub API integration for fetching issue/PR details
 - Narrative synthesis that tells the story of code evolution
 
-## GitHub Token
+## Context Sources
 
-For richer context, set a GitHub token:
+`why` supports multiple context sources. Configure them via environment variables
+or CLI flags.
+
+### GitHub
 
 ```bash
 export GITHUB_TOKEN=ghp_your_token_here
 ```
 
-This enables:
-- Fetching issue/PR titles and descriptions
-- Finding PRs associated with commits
-- Linking to full discussions
+Enables fetching issue/PR titles, descriptions, and linking to discussions.
+
+### Discourse
+
+```bash
+export DISCOURSE_URL=https://meta.discourse.org
+export DISCOURSE_API_KEY=your_api_key      # optional, for private content
+export DISCOURSE_API_USERNAME=your_user    # optional, for private content
+```
+
+Enables:
+- Detecting topic URLs in commit messages
+- Fetching topic titles and first post content
+- Searching for related discussions with `--search`
+
+### Adding More Sources
+
+The source system is pluggable. Each source implements:
+- `detect_references()` - Find references in commit messages
+- `fetch_reference()` - Get full context for a reference
+- `search()` - Find related discussions
+
+Future sources could include: Slack, Discord, Linear, Jira, Notion, etc.
 
 ## How It Works
 
