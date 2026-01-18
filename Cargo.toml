@@ -1,0 +1,17 @@
+[package]
+name = "why"
+version = "0.1.0"
+edition = "2021"
+description = "Understand why code exists - trace history, find context, tell the story"
+license = "MIT"
+repository = "https://github.com/ducks/why"
+
+[dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.11", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+regex = "1"
+colored = "2"
